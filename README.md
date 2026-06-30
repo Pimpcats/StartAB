@@ -17,7 +17,8 @@ with a live preview that updates as you change settings.
   layout, compact mode, and content options (recently added, frequently used,
   recent files, user picture, newly-installed highlighting).
 - **Taskbar** — enhanced classic taskbar, screen location (bottom/top/left/right),
-  size, centered icons, button combining, labels, multi-display, system tray,
+  size, icon alignment (left/center/right), button combining, labels,
+  multi-display, system tray,
   clock seconds, and transparency.
 - **File Explorer** — classic ribbon, classic context menu, classic search box,
   details pane, navigation-pane options, and corner styling.

@@ -13,6 +13,7 @@ export type StartColumns = "one" | "two";
 export type TaskbarLocation = "bottom" | "top" | "left" | "right";
 export type CombineButtons = "always" | "whenFull" | "never";
 export type TaskbarSize = "small" | "medium" | "large";
+export type TaskbarAlignment = "left" | "center" | "right";
 
 export type CornerStyle = "rounded" | "square";
 
@@ -37,7 +38,7 @@ export interface AppConfig {
     enhancedClassic: boolean;
     location: TaskbarLocation;
     combineButtons: CombineButtons;
-    centerIcons: boolean;
+    iconAlignment: TaskbarAlignment;
     size: TaskbarSize;
     showLabels: boolean;
     showOnAllDisplays: boolean;
@@ -86,7 +87,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     enhancedClassic: true,
     location: "bottom",
     combineButtons: "whenFull",
-    centerIcons: false,
+    iconAlignment: "left",
     size: "medium",
     showLabels: true,
     showOnAllDisplays: false,
@@ -121,10 +122,19 @@ const STORAGE_KEY = "startab.config.v1";
 function mergeConfig(saved: unknown): AppConfig {
   if (!saved || typeof saved !== "object") return DEFAULT_CONFIG;
   const s = saved as Partial<AppConfig>;
+  const taskbar = { ...DEFAULT_CONFIG.taskbar, ...(s.taskbar ?? {}) };
+
+  // Migrate the legacy boolean `centerIcons` to the `iconAlignment` enum.
+  const legacyTaskbar = s.taskbar as { centerIcons?: boolean; iconAlignment?: unknown } | undefined;
+  if (legacyTaskbar && legacyTaskbar.iconAlignment === undefined && typeof legacyTaskbar.centerIcons === "boolean") {
+    taskbar.iconAlignment = legacyTaskbar.centerIcons ? "center" : "left";
+  }
+  delete (taskbar as { centerIcons?: boolean }).centerIcons;
+
   return {
     theme: s.theme ?? DEFAULT_CONFIG.theme,
     startMenu: { ...DEFAULT_CONFIG.startMenu, ...(s.startMenu ?? {}) },
-    taskbar: { ...DEFAULT_CONFIG.taskbar, ...(s.taskbar ?? {}) },
+    taskbar,
     explorer: { ...DEFAULT_CONFIG.explorer, ...(s.explorer ?? {}) },
     appearance: { ...DEFAULT_CONFIG.appearance, ...(s.appearance ?? {}) },
   };
@@ -159,21 +169,21 @@ export function applyThemePreset(config: AppConfig, theme: ThemePreset): AppConf
       return {
         ...base,
         startMenu: { ...base.startMenu, style: "proper11", columns: "one", compactMode: true },
-        taskbar: { ...base.taskbar, centerIcons: true, size: "medium", combineButtons: "always" },
+        taskbar: { ...base.taskbar, iconAlignment: "center", size: "medium", combineButtons: "always" },
         appearance: { ...base.appearance, corners: "rounded", translucentTaskbar: true },
       };
     case "kinda10":
       return {
         ...base,
         startMenu: { ...base.startMenu, style: "kinda10", columns: "two", compactMode: false },
-        taskbar: { ...base.taskbar, centerIcons: false, size: "medium", combineButtons: "whenFull" },
+        taskbar: { ...base.taskbar, iconAlignment: "left", size: "medium", combineButtons: "whenFull" },
         appearance: { ...base.appearance, corners: "square", translucentTaskbar: true },
       };
     case "remastered7":
       return {
         ...base,
         startMenu: { ...base.startMenu, style: "remastered7", columns: "two", compactMode: false },
-        taskbar: { ...base.taskbar, centerIcons: false, size: "medium", combineButtons: "never", showLabels: true },
+        taskbar: { ...base.taskbar, iconAlignment: "left", size: "medium", combineButtons: "never", showLabels: true },
         appearance: { ...base.appearance, corners: "square", translucentTaskbar: false },
       };
   }

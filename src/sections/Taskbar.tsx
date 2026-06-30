@@ -60,9 +60,21 @@ export function Taskbar() {
           }
         />
         <Row
-          label="Center taskbar icons"
+          label="Taskbar icon alignment"
+          hint="Where the Start button and pinned icons sit."
           disabled={off}
-          control={<Toggle disabled={off} checked={t.centerIcons} onChange={(v) => update("taskbar", { centerIcons: v })} />}
+          control={
+            <SegmentedControl
+              disabled={off}
+              value={t.iconAlignment}
+              onChange={(v) => update("taskbar", { iconAlignment: v })}
+              options={[
+                { value: "left", label: "Left" },
+                { value: "center", label: "Center" },
+                { value: "right", label: "Right" },
+              ]}
+            />
+          }
         />
       </SettingsGroup>
 

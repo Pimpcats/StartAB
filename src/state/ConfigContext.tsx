@@ -19,7 +19,7 @@ type Section = keyof Omit<AppConfig, "theme">;
 
 interface ConfigContextValue {
   config: AppConfig;
-  /** Patch a group of settings (e.g. `update("taskbar", { centerIcons: true })`). */
+  /** Patch a group of settings (e.g. `update("taskbar", { iconAlignment: "center" })`). */
   update: <S extends Section>(section: S, patch: Partial<AppConfig[S]>) => void;
   setTheme: (theme: ThemePreset) => void;
   reset: () => void;

@@ -23,7 +23,12 @@ export function Preview() {
 
   const isVertical = taskbar.location === "left" || taskbar.location === "right";
 
-  const iconJustify = taskbar.centerIcons ? "center" : "flex-start";
+  // A flex spacer on each side positions the icon group. A leading spacer
+  // pushes icons away from the start edge (center/right); a trailing spacer
+  // keeps them away from the system tray (left/center). The system tray
+  // always stays pinned to the far end, as on a real taskbar.
+  const leadingSpacer = taskbar.iconAlignment !== "left";
+  const trailingSpacer = taskbar.iconAlignment !== "right";
 
   const taskbarEl = taskbar.enhancedClassic ? (
     <div
@@ -35,9 +40,9 @@ export function Preview() {
       style={{
         ...taskbarStyle,
         [isVertical ? "width" : "height"]: barThickness,
-        justifyContent: iconJustify,
       }}
     >
+      {leadingSpacer && <div className="pv-spacer" />}
       <div className="pv-start" title="Start">⊞</div>
       {[1, 2, 3].map((i) => (
         <div key={i} className="pv-app">
@@ -47,7 +52,7 @@ export function Preview() {
           )}
         </div>
       ))}
-      <div className="pv-spacer" />
+      {trailingSpacer && <div className="pv-spacer" />}
       {taskbar.showSystemTray && (
         <div className="pv-tray">
           <span>▲</span>
