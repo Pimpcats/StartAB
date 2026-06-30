@@ -29,6 +29,10 @@ with a live preview that updates as you change settings.
 
 ## Getting started
 
+No administrator/root privileges are required — everything installs and runs at
+the user level (project-local `npm install`, no global packages, dev server on a
+non-privileged port).
+
 ```bash
 npm install
 npm run dev      # start the dev server
