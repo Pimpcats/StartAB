@@ -1,0 +1,66 @@
+import { useState } from "react";
+import { SettingsGroup } from "../components/controls";
+import { useConfig } from "../state/ConfigContext";
+
+export function About() {
+  const { reset, exportJson } = useConfig();
+  const [copied, setCopied] = useState(false);
+
+  const handleExport = async () => {
+    const json = exportJson();
+    try {
+      await navigator.clipboard.writeText(json);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      // Clipboard unavailable — fall back to a download.
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "startab-config.json";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+  };
+
+  return (
+    <div className="page">
+      <div className="page__intro">
+        <h1 className="page__title">About</h1>
+        <p className="page__subtitle">StartAB — a faithful recreation of the StartAllBack control panel.</p>
+      </div>
+
+      <SettingsGroup title="Configuration">
+        <p className="about__text">
+          Every setting is saved to your browser automatically. You can export the
+          current configuration as JSON or reset everything to defaults.
+        </p>
+        <div className="about__actions">
+          <button type="button" className="btn btn--primary" onClick={handleExport}>
+            {copied ? "Copied!" : "Export configuration"}
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              if (confirm("Reset all settings to their defaults?")) reset();
+            }}
+          >
+            Reset to defaults
+          </button>
+        </div>
+      </SettingsGroup>
+
+      <SettingsGroup title="Project">
+        <p className="about__text">
+          This is an independent, open re-creation of the StartAllBack
+          configuration UI built for learning and customization. It is not
+          affiliated with, endorsed by, or connected to StartAllBack or its
+          developers.
+        </p>
+        <p className="about__meta">Version 0.1.0</p>
+      </SettingsGroup>
+    </div>
+  );
+}
