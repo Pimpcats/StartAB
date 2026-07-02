@@ -36,6 +36,18 @@ export function About() {
           Every setting is saved to your browser automatically. You can export the
           current configuration as JSON or reset everything to defaults.
         </p>
+        <p className="about__text">
+          <strong>Apply to a real Windows desktop:</strong> settings badged{" "}
+          <span className="scope scope--windows">Windows</span> can be applied
+          for real — no admin rights needed. Export your configuration, copy it
+          to your Windows machine next to{" "}
+          <code>tools/windows/Apply-StartAB.ps1</code> from this project, and run
+          the script (use <code>-DryRun</code> first to preview; every run writes
+          a backup you can restore with <code>-Revert</code>). Settings badged{" "}
+          <span className="scope scope--preview">Preview only</span> exist only
+          in the mock preview, because Windows offers no supported way to change
+          them without shell injection.
+        </p>
         <div className="about__actions">
           <button type="button" className="btn btn--primary" onClick={handleExport}>
             {copied ? "Copied!" : "Export configuration"}

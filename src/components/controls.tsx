@@ -21,22 +21,45 @@ export function SettingsGroup({
   );
 }
 
+/**
+ * Whether a setting can genuinely be applied to a real Windows desktop by the
+ * companion applier (tools/windows/Apply-StartAB.ps1), or only affects the
+ * in-app preview.
+ */
+export type SettingScope = "windows" | "preview";
+
 /** A single labelled row holding a control on the right. */
 export function Row({
   label,
   hint,
   control,
   disabled,
+  scope,
 }: {
   label: string;
   hint?: string;
   control: ReactNode;
   disabled?: boolean;
+  scope?: SettingScope;
 }) {
   return (
     <div className={"row" + (disabled ? " row--disabled" : "")}>
       <div className="row__text">
-        <span className="row__label">{label}</span>
+        <span className="row__label">
+          {label}
+          {scope && (
+            <span
+              className={"scope scope--" + scope}
+              title={
+                scope === "windows"
+                  ? "The Windows applier can apply this to your real desktop (no admin needed)."
+                  : "Shown in the preview only — Windows offers no supported way to apply this without shell injection."
+              }
+            >
+              {scope === "windows" ? "Windows" : "Preview only"}
+            </span>
+          )}
+        </span>
         {hint && <span className="row__hint">{hint}</span>}
       </div>
       <div className="row__control">{control}</div>

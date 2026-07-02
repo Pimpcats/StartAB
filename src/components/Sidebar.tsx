@@ -4,6 +4,7 @@ export type SectionId =
   | "taskbar"
   | "explorer"
   | "appearance"
+  | "windowsTweaks"
   | "about";
 
 const NAV: { id: SectionId; label: string; icon: string }[] = [
@@ -12,6 +13,7 @@ const NAV: { id: SectionId; label: string; icon: string }[] = [
   { id: "taskbar", label: "Taskbar", icon: "▭" },
   { id: "explorer", label: "File Explorer", icon: "🗂" },
   { id: "appearance", label: "Appearance", icon: "🎨" },
+  { id: "windowsTweaks", label: "Windows tweaks", icon: "🛠" },
   { id: "about", label: "About", icon: "ℹ" },
 ];
 

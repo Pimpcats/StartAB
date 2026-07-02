@@ -67,6 +67,16 @@ export interface AppConfig {
     dynamicTransparency: boolean;
     darkMode: boolean;
   };
+
+  // Registry-backed tweaks that the Windows applier (tools/windows) can
+  // genuinely apply — every one of these works without admin rights.
+  windowsTweaks: {
+    showFileExtensions: boolean;
+    showHiddenFiles: boolean;
+    launchToThisPC: boolean;
+    fullPathInTitleBar: boolean;
+    endTaskOnTaskbar: boolean;
+  };
 }
 
 export const DEFAULT_CONFIG: AppConfig = {
@@ -114,6 +124,13 @@ export const DEFAULT_CONFIG: AppConfig = {
     dynamicTransparency: false,
     darkMode: false,
   },
+  windowsTweaks: {
+    showFileExtensions: true,
+    showHiddenFiles: false,
+    launchToThisPC: true,
+    fullPathInTitleBar: false,
+    endTaskOnTaskbar: false,
+  },
 };
 
 const STORAGE_KEY = "startab.config.v1";
@@ -137,6 +154,7 @@ function mergeConfig(saved: unknown): AppConfig {
     taskbar,
     explorer: { ...DEFAULT_CONFIG.explorer, ...(s.explorer ?? {}) },
     appearance: { ...DEFAULT_CONFIG.appearance, ...(s.appearance ?? {}) },
+    windowsTweaks: { ...DEFAULT_CONFIG.windowsTweaks, ...(s.windowsTweaks ?? {}) },
   };
 }
 

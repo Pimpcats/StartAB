@@ -24,10 +24,12 @@ export function Taskbar() {
         <Row
           label="Use the enhanced classic taskbar"
           hint="Unlocks moving and resizing the taskbar."
+          scope="preview"
           control={<Toggle checked={t.enhancedClassic} onChange={(v) => update("taskbar", { enhancedClassic: v })} />}
         />
         <Row
           label="Location on screen"
+          scope="preview"
           disabled={off}
           control={
             <Dropdown
@@ -45,6 +47,7 @@ export function Taskbar() {
         />
         <Row
           label="Taskbar size"
+          scope="preview"
           disabled={off}
           control={
             <SegmentedControl
@@ -61,7 +64,8 @@ export function Taskbar() {
         />
         <Row
           label="Taskbar icon alignment"
-          hint="Where the Start button and pinned icons sit."
+          hint="Left and Center apply to real Windows 11; Right exists in the preview only."
+          scope="windows"
           disabled={off}
           control={
             <SegmentedControl
@@ -81,6 +85,7 @@ export function Taskbar() {
       <SettingsGroup title="Buttons">
         <Row
           label="Combine taskbar buttons"
+          scope="windows"
           disabled={off}
           control={
             <Dropdown
@@ -97,6 +102,7 @@ export function Taskbar() {
         />
         <Row
           label="Show labels on buttons"
+          scope="preview"
           disabled={off || t.combineButtons === "always"}
           hint={t.combineButtons === "always" ? "Unavailable while buttons are always combined." : undefined}
           control={
@@ -109,6 +115,7 @@ export function Taskbar() {
         />
         <Row
           label="Show taskbar on all displays"
+          scope="windows"
           disabled={off}
           control={<Toggle disabled={off} checked={t.showOnAllDisplays} onChange={(v) => update("taskbar", { showOnAllDisplays: v })} />}
         />
@@ -117,11 +124,13 @@ export function Taskbar() {
       <SettingsGroup title="System tray">
         <Row
           label="Show system tray"
+          scope="preview"
           disabled={off}
           control={<Toggle disabled={off} checked={t.showSystemTray} onChange={(v) => update("taskbar", { showSystemTray: v })} />}
         />
         <Row
           label="Show seconds in the clock"
+          scope="windows"
           disabled={off || !t.showSystemTray}
           control={
             <Toggle
@@ -133,6 +142,7 @@ export function Taskbar() {
         />
         <Row
           label="Transparency"
+          scope="preview"
           disabled={off}
           control={<Slider disabled={off} value={t.transparency} onChange={(v) => update("taskbar", { transparency: v })} />}
         />

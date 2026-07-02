@@ -8,6 +8,7 @@ import { Explorer } from "./sections/Explorer";
 import { StartMenu } from "./sections/StartMenu";
 import { Taskbar } from "./sections/Taskbar";
 import { Welcome } from "./sections/Welcome";
+import { WindowsTweaks } from "./sections/WindowsTweaks";
 
 function SectionView({ section }: { section: SectionId }) {
   switch (section) {
@@ -21,6 +22,8 @@ function SectionView({ section }: { section: SectionId }) {
       return <Explorer />;
     case "appearance":
       return <Appearance />;
+    case "windowsTweaks":
+      return <WindowsTweaks />;
     case "about":
       return <About />;
   }

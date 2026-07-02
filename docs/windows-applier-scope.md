@@ -1,5 +1,10 @@
 # Option 2 — Windows Applier: Scope
 
+> **Status: implemented.** See [`tools/windows/Apply-StartAB.ps1`](../tools/windows/Apply-StartAB.ps1)
+> and [`tools/windows/README.md`](../tools/windows/README.md). Phases 1–3 below
+> are done (applier with backup/revert/dry-run and build guards, Windows-tweaks
+> section in the UI, and Windows / Preview-only badges).
+
 A companion tool that takes a StartAB configuration and applies the subset of
 settings that Windows officially supports through the per-user registry — so it
 **actually changes your desktop**, with **no administrator rights** and a clean

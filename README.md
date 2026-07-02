@@ -24,9 +24,24 @@ with a live preview that updates as you change settings.
   details pane, navigation-pane options, and corner styling.
 - **Appearance** — translucency, dynamic transparency, colorize + accent color,
   dark mode, and window corner shape.
+- **Windows tweaks** — quality-of-life settings (file extensions, hidden files,
+  open to This PC, full path in title bar, taskbar "End task") that the applier
+  below can genuinely turn on.
 - **Live preview** — a miniature mock desktop that reflects your settings.
 - **Persistence** — all settings are saved to `localStorage` and can be exported
   as JSON or reset to defaults from the About page.
+
+## Applying settings to a real Windows desktop
+
+The web app is non-invasive, but the project ships a companion PowerShell tool —
+[`tools/windows/Apply-StartAB.ps1`](tools/windows/Apply-StartAB.ps1) — that
+applies the supported subset of your exported configuration to Windows through
+the per-user registry. **No admin rights**, dry-run preview, automatic backups,
+and one-command revert. Every setting in the UI is badged **Windows** (really
+applies) or **Preview only** (impossible without shell injection). See
+[`tools/windows/README.md`](tools/windows/README.md) for usage and
+[`docs/windows-applier-scope.md`](docs/windows-applier-scope.md) for the full
+support matrix.
 
 ## Getting started
 
@@ -60,7 +75,12 @@ src/
     Sidebar.tsx        # left navigation
     Preview.tsx        # live mock-desktop preview
   sections/            # one file per settings section
-    Welcome.tsx  StartMenu.tsx  Taskbar.tsx  Explorer.tsx  Appearance.tsx  About.tsx
+    Welcome.tsx  StartMenu.tsx  Taskbar.tsx  Explorer.tsx  Appearance.tsx
+    WindowsTweaks.tsx  About.tsx
   App.tsx              # layout + section routing
   main.tsx             # entry point
+tools/
+  windows/
+    Apply-StartAB.ps1  # applies exported config to Windows (HKCU, no admin)
+    README.md          # applier usage, backups, revert
 ```

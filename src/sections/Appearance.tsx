@@ -21,15 +21,18 @@ export function Appearance() {
       <SettingsGroup title="Transparency">
         <Row
           label="Translucent taskbar"
+          scope="preview"
           control={<Toggle checked={a.translucentTaskbar} onChange={(v) => update("appearance", { translucentTaskbar: v })} />}
         />
         <Row
           label="Translucent Start menu"
+          scope="preview"
           control={<Toggle checked={a.translucentStartMenu} onChange={(v) => update("appearance", { translucentStartMenu: v })} />}
         />
         <Row
           label="Dynamic transparency"
           hint="Become opaque when a window is maximized."
+          scope="preview"
           control={<Toggle checked={a.dynamicTransparency} onChange={(v) => update("appearance", { dynamicTransparency: v })} />}
         />
       </SettingsGroup>
@@ -37,10 +40,12 @@ export function Appearance() {
       <SettingsGroup title="Color">
         <Row
           label="Colorize taskbar and Start menu"
+          scope="preview"
           control={<Toggle checked={a.colorize} onChange={(v) => update("appearance", { colorize: v })} />}
         />
         <Row
           label="Accent color"
+          scope="preview"
           disabled={!a.colorize}
           control={
             <ColorInput disabled={!a.colorize} value={a.accentColor} onChange={(v) => update("appearance", { accentColor: v })} />
@@ -48,6 +53,7 @@ export function Appearance() {
         />
         <Row
           label="Dark mode"
+          scope="preview"
           control={<Toggle checked={a.darkMode} onChange={(v) => update("appearance", { darkMode: v })} />}
         />
       </SettingsGroup>
@@ -55,6 +61,7 @@ export function Appearance() {
       <SettingsGroup title="Shape">
         <Row
           label="Window corners"
+          scope="preview"
           control={
             <SegmentedControl
               value={a.corners}
