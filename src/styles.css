@@ -520,6 +520,96 @@ button {
   filter: brightness(1.05);
 }
 
+/* ---------- Apply panel (desktop app only) ---------- */
+.applypanel {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.applypanel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.applypanel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(10, 124, 111, 0.2);
+}
+
+.applypanel__meta {
+  margin-left: auto;
+  font-weight: 400;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.applypanel__blurb {
+  margin: 8px 0 10px;
+  color: var(--text-soft);
+  line-height: 1.45;
+}
+
+.applypanel__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.applypanel__error {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: #fdecea;
+  color: #b3261e;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+.applypanel__report {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 7px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.applypanel__report ul {
+  margin: 6px 0 10px;
+  padding-left: 18px;
+}
+
+.applypanel__report li {
+  margin: 2px 0;
+}
+
+.applypanel__skips {
+  color: var(--text-faint);
+}
+
+.applypanel__backup {
+  margin-top: 6px;
+}
+
+.applypanel__revert {
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+  padding: 0;
+}
+
 /* ---------- Preview rail ---------- */
 .rail {
   border-left: 1px solid var(--border);

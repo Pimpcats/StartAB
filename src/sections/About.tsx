@@ -39,11 +39,13 @@ export function About() {
         <p className="about__text">
           <strong>Apply to a real Windows desktop:</strong> settings badged{" "}
           <span className="scope scope--windows">Windows</span> can be applied
-          for real — no admin rights needed. Export your configuration, copy it
-          to your Windows machine next to{" "}
-          <code>tools/windows/Apply-StartAB.ps1</code> from this project, and run
-          the script (use <code>-DryRun</code> first to preview; every run writes
-          a backup you can restore with <code>-Revert</code>). Settings badged{" "}
+          for real — no admin rights needed. Easiest: install the StartAB
+          desktop app (<code>StartAB-Setup.exe</code>) and use its{" "}
+          <em>Apply now</em> panel, which appears automatically when the app is
+          running. Alternatively, export your configuration and run{" "}
+          <code>tools/windows/Apply-StartAB.ps1</code> (use <code>-DryRun</code>{" "}
+          first to preview; every run writes a backup you can restore with{" "}
+          <code>-Revert</code>). Settings badged{" "}
           <span className="scope scope--preview">Preview only</span> exist only
           in the mock preview, because Windows offers no supported way to change
           them without shell injection.

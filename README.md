@@ -33,15 +33,30 @@ with a live preview that updates as you change settings.
 
 ## Applying settings to a real Windows desktop
 
-The web app is non-invasive, but the project ships a companion PowerShell tool —
-[`tools/windows/Apply-StartAB.ps1`](tools/windows/Apply-StartAB.ps1) — that
-applies the supported subset of your exported configuration to Windows through
-the per-user registry. **No admin rights**, dry-run preview, automatic backups,
-and one-command revert. Every setting in the UI is badged **Windows** (really
-applies) or **Preview only** (impossible without shell injection). See
-[`tools/windows/README.md`](tools/windows/README.md) for usage and
-[`docs/windows-applier-scope.md`](docs/windows-applier-scope.md) for the full
-support matrix.
+Every setting in the UI is badged **Windows** (really applies) or **Preview
+only** (impossible without shell injection). Two ways to apply the supported
+subset — both per-user, **no admin rights**, with automatic backups and
+one-command revert:
+
+### Desktop app (recommended)
+
+`StartAB-Setup.exe` is a standard Windows installer (per-user, no UAC prompt):
+Start menu shortcut, entry in Settings → Apps, uninstaller. The installed
+`StartAB.exe` is a single Go binary that embeds this UI — double-click it, the
+app opens in your browser with an **Apply now** panel that previews the exact
+registry changes, applies them, and can revert from any backup.
+
+Build both from Linux/macOS with `scripts/build-windows.sh` (needs Go, npm, and
+`makensis`). CLI use: `StartAB.exe apply -config startab-config.json -dry-run`,
+`StartAB.exe revert -backup <file>`.
+
+### PowerShell script
+
+[`tools/windows/Apply-StartAB.ps1`](tools/windows/Apply-StartAB.ps1) consumes
+the JSON exported from the About page — same support matrix, no install at all.
+See [`tools/windows/README.md`](tools/windows/README.md) for usage and
+[`docs/windows-applier-scope.md`](docs/windows-applier-scope.md) for what's
+supported and why.
 
 ## Getting started
 
@@ -79,6 +94,13 @@ src/
     WindowsTweaks.tsx  About.tsx
   App.tsx              # layout + section routing
   main.tsx             # entry point
+cmd/startab/           # desktop app entry point (Go)
+internal/
+  applier/             # config -> registry plan, backup/apply/revert
+                       #   registry_windows.go (real) / registry_mock.go (dev)
+  server/              # localhost server with the UI embedded
+installer/startab.nsi  # NSIS setup wizard (per-user, no admin)
+scripts/build-windows.sh  # builds StartAB.exe + StartAB-Setup.exe from Linux
 tools/
   windows/
     Apply-StartAB.ps1  # applies exported config to Windows (HKCU, no admin)

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ApplyPanel } from "./components/ApplyPanel";
 import { Preview } from "./components/Preview";
 import { Sidebar, type SectionId } from "./components/Sidebar";
 import { ConfigProvider } from "./state/ConfigContext";
@@ -40,6 +41,7 @@ export default function App() {
           <SectionView section={section} />
         </main>
         <aside className="rail">
+          <ApplyPanel />
           <Preview />
         </aside>
       </div>
